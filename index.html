@@ -13,6 +13,24 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self';
+                script-src 'self' 'unsafe-inline' https://unpkg.com/ https://*.paypal.com https://*.paypalobjects.com;
+                style-src 'self' 'unsafe-inline' https://unpkg.com/ https://*.paypal.com;
+                connect-src 'self' https://heron.alwaysdata.net/ https://*.paypal.com;
+                frame-src  https://www.youtube-nocookie.com/embed/ https://*.paypal.com;
+                img-src 'self' blob: data:
+                    https://unpkg.com/
+                    https://gsmediadata.blob.core.windows.net/mediacontainer/
+                    http://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web/default/WEBMERCATOR/
+                    https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/
+                    https://tiles.stadiamaps.com/tiles/
+                    https://tile.openstreetmap.org/
+                    https://*.tile.opentopomap.org/
+                    https://*.paypal.com https://*.paypalobjects.com
+            "
+    />
     <style id="compass-style"></style>
     <title>Power Walk Adventure</title>
     <!-- ios support -->
@@ -26,16 +44,16 @@
     <link rel="apple-touch-icon" href="images/icons/icon-512-512.png" />
     <meta name="apple-mobile-web-app-status-bar" content="#f15927" />
     <meta name="theme-color" content="#cdeaf1" />
+    <template id="update-start-template">
+        <div><span data-i18n-key="update-updating">Updating</span>: ${text}</div>
+        <div data-i18n-key="update-takes-time">This may take some time</div>
+        <div class="small" data-i18n-key="update-window-close">This window can be closed</div>
+    </template>
+    <template id="update-finish-template">
+        <div data-i18n-key="update-ready">Update ready</div>
+        <div>${text}</div>
+    </template>
 </head>
-<template id="update-start-template">
-    <div><span data-i18n-key="update-updating">Updating</span>: ${text}</div>
-    <div data-i18n-key="update-takes-time">This may take some time</div>
-    <div class="small" data-i18n-key="update-window-close">This window can be closed</div>
-</template>
-<template id="update-finish-template">
-    <div data-i18n-key="update-ready">Update ready</div>
-    <div>${text}</div>
-</template>
 <body class="dark">
 <input id="symbol-menu" class="hidden" type="checkbox" />
 <input id="symbol-labs" class="hidden" type="radio" name="top" />

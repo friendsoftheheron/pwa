@@ -1,10 +1,15 @@
 // https://developer.paypal.com/sdk/js/configuration/
+// https://developer.paypal.com/v5-v6/
 import config from "./config.js";
 import du from "./domutils.js";
 import Labs from "./labs.js";
 
 export default class PayPal {
-    static appendScript = () => new Promise((resolve) => {
+    static appendScript = () => new Promise((resolve, reject) => {
+        if (
+            document.getElementById('paypal-script-loading') ||
+            document.getElementById('paypal-script')
+        ) { return reject('PayPal script already present')}
         Labs
             .getData({"special": "paypal_id"})
             .then(res => {
@@ -38,7 +43,7 @@ export default class PayPal {
                 if (x.checked) {
                     acc += +x.dataset.price;
                 }
-                return acc
+                return acc;
             }, 0)
     }
 
@@ -68,7 +73,7 @@ export default class PayPal {
                         tagline: false,
                     },
                     onInit(data, actions) {
-                        const observer = new MutationObserver(() =>{
+                        const observer = new MutationObserver(() => {
                             if (PayPal.friendsPrice() * PayPal.period() <= 1000) {
                                 actions.disable();
                                 document
@@ -86,6 +91,10 @@ export default class PayPal {
                         observer.observe(document.getElementById("friends-price"), {
                             childList: true
                         });
+
+                        document.getElementById("paypal-manual-container").classList.add("hidden");
+                        document.getElementById("paypal-button-container").classList.remove("hidden");
+
                         du.dispatchEvent(document.getElementsByClassName("friend-selector")[0], "change");
                     },
                     createOrder: (data) => {
