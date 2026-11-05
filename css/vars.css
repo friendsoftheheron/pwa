@@ -10,6 +10,7 @@
     --light-blue: #99d3df;
     --medium-blue: #00708e;
     --dark-blue: #00334e;
+    --blue: light-dark(#12508c, #009bbb);
     --green: #02874D;
     --red: #90040B;
     --yellow: #E98300;

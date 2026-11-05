@@ -23,10 +23,10 @@ export default class Map {
     //static labs = {}
 
     static weight = {
+        blue: 2,
         orange: 11,
         red: 3,
         yellow: 0,
-
     }
 
     // https://leaflet-extras.github.io/leaflet-providers/preview/
@@ -261,7 +261,6 @@ export default class Map {
     }
 
     static setCircleColor = (id, color) => {
-        //console.log(`setCircleColor(${id}, ${color})`);
         const circle = Map.id2layer(id);
         if (circle) {
             circle.setStyle({

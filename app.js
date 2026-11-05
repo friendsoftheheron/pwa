@@ -953,7 +953,7 @@ document.addEventListener("click", (e) => {
                                 [
                                     {" ": i18n.translations["friends-select-user"] || "Select user"},
                                     ...referrers,
-                                    {"": (i18n.translations["friends-select-user-other"] || "Other") + ":"}
+                                    {"": (i18n.translations["labs-other"] || "Other") + ":"}
                                 ]
                             );
                             du.dispatchEvent("friend-username-select", "change");
@@ -1105,7 +1105,7 @@ document.addEventListener("click", (e) => {
                 st.clearSettings();
                 return false;
             case "scan-video":
-                console.warn("click scan-video");
+                console.log("click scan-video");
                 target.remove();
                 document.getElementById("scan-result").innerText = "";
                 document.getElementById("scan-area").classList.remove("hidden");

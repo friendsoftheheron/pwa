@@ -123,13 +123,12 @@ export default class Labs {
         ` : ""
         ).join("");
         // <div class="theme other" ></div><div class="theme architecture" ></div>
-        // No return, this us used as a procedure
+        // No return, this is used as a procedure
     }
 
     static checkLabs = (labs, source) => {
-		if (! labs instanceof Array) { 
-			console.warning("checkLabs", labs, source);
-			return; 
+		if (! labs instanceof Array) {
+			return;
 		}
         document.dispatchEvent(
             new MessageEvent(
@@ -313,7 +312,7 @@ export default class Labs {
         if (0 === this.labs.length) {
             const template = document.getElementById("no-labs-template");
             if (!template) {
-                console.error("Lab template not found");
+                console.error("No Labs template not found");
                 return null;
             }
             labs_holder.innerHTML = i18n.translateHtml(template.innerHTML);
@@ -423,6 +422,14 @@ export default class Labs {
 
         if (lab.choices) {
             let option;
+            if (["blue", "red"].includes(lab.color)) {
+                select.innerHTML = '';
+                option = document.createElement("option");
+                option.textContent = (i18n.translations["labs-other"] || "Other") + ":";
+                option.value = '';
+                select.appendChild(option);
+            }
+
             select && lab.choices.split("\n").forEach(x => {
                 option = document.createElement("option");
                 option.textContent = x;
@@ -441,7 +448,9 @@ export default class Labs {
                 option.selected = option.value === lab.completion_code;
                 select.appendChild(option);
             })
-            input && input.classList.add("hidden");
+            if (!["blue", "red"].includes(lab.color)) {
+                input && input.classList.add("hidden");
+            }
         } else {
             select && select.classList.add("hidden");
         }

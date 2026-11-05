@@ -1,7 +1,7 @@
 export default class Config {
 
     static name = "Power Walk Adventure";
-    static version = "v0.7.0.3";
+    static version = "v0.7.0.4";
 
     // Heron Island S23.44240 E151.91500
     static start_latitude = -23.44240;
@@ -39,9 +39,10 @@ export default class Config {
         "light-blue": "#99d3df",
         "medium-blue": "#00708e",
         "dark-blue": "#00334e",
-        "green": "#02874D",
-        "red": "#90040B",
-        "yellow": "#E98300",
+        "blue": "#12508c",
+        "green": "#02874d",
+        "red": "#90040b",
+        "yellow": "#e98300",
         "white": "#f9fcff",
         "black": "#00222d",
         "gray": "#c1c3c7",
