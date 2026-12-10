@@ -236,7 +236,7 @@ export default class Labs {
                 elem.classList.remove(x);
             }
         })
-        elem.classList.add("border-"+color)
+        elem.classList.add("border-"+color);
     }
 
     static processDistance = (lab, current_position) => {
@@ -263,6 +263,7 @@ export default class Labs {
             a.adventure.localeCompare(b.adventure) ||
             Math.sign(a._nr - b._nr)
         )
+        this.labs.forEach((lab, order) => lab.order = order);
     }
 
     static showLab = (lab, template, holder) => {
@@ -287,6 +288,7 @@ export default class Labs {
             console.error("Not formatted", lab);
         }
 
+        node.style.order = lab.order;
         Labs.setBorderColor(du.getElementByClassName("lab", node), lab.color);
         du.getElementByClassName("compass", node).classList.value="compass "+ lab.needle_class;
         du.getElementByClassName("distance", node).innerHTML = lab.distance_formatted;

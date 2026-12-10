@@ -668,6 +668,11 @@ div.friends-desc {
     background-color: var(--bar-max-extra);
 }
 
+#labs-holder {
+    display: flex;
+    flex-direction:column;
+}
+
 .lab {
     border-width: 0.2rem;
     border-style: solid;

@@ -925,6 +925,7 @@ document.addEventListener("click", (e) => {
                     // Extra data has been added, continue as with regular pages
                 case "help":
                 case "stats":
+                case "colors":
                     du
                         .loadUrlToElem("page", "./html/"+href.slice(1)+".html", config)
                         .then(() => du.setChecked("symbol-page"));

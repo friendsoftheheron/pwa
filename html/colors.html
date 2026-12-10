@@ -1,0 +1,53 @@
+<h2 data-i18n-key="colors">Colors</h2>
+<p data-i18n-key="colors-description"></p>
+
+<table>
+<tr><td style="background-color: var(--blue); width: 1rem;"></td><td data-i18n-key="colors-blue">Blue</td><td style="color: var(--blue);">⌬</td><td data-i18n-key="colors-blue-description"></td></tr>
+<tr><td style="background-color: var(--green); width: 1rem;"></td><td data-i18n-key="colors-green">Green</td><td style="color: var(--green);">✔︎</td><td data-i18n-key="colors-green-description"></td></tr>
+<tr><td style="background-color: var(--red); width: 1rem;"></td><td data-i18n-key="colors-red">Red</td><td style="color: var(--red);">✘</td><td data-i18n-key="colors-red-description"></td></tr>
+<tr><td style="background-color: var(--yellow); width: 1rem;"></td><td data-i18n-key="colors-yellow">Yellow</td><td style="color: var(--yellow);">✽</td><td data-i18n-key="colors-yellow-description"></td></tr>
+<tr><td style="background-color: var(--orange); width: 1rem;"></td><td data-i18n-key="colors-orange">Orange</td><td style="color: var(--orange);">⌘</td><td data-i18n-key="colors-orange-description"></td></tr>
+<tr><td style="background-color: var(--sky); width: 1rem;"></td><td data-i18n-key="colors-sky">Sky</td><td style="color: var(--sky);"></td><td data-i18n-key="colors-sky-description"></td></tr>
+</table>
+<script type="text/javascript" charset="UTF-8">
+	colors = [
+		{ name: "Blue",   symbol: "⌬" },
+		{ name: "Green",  symbol: "✔\ufe0e" },
+		{ name: "Red",    symbol: "✘" },
+		{ name: "Yellow", symbol: "✽" },
+		{ name: "Orange", symbol: "⌘" },
+		{ name: "Sky",    symbol: "" },
+	];
+
+	document.characterSet = 'utf-8';
+	const table = document.querySelector("table");
+	table.innerHTML = '\n';
+	colors.forEach(color => {
+		console.error(document.characterSet);  // windows-1252
+		const tr = document.createElement("tr");
+		let td;
+
+		td = document.createElement("td");
+		//td.classList.add(color.name.toLowerCase());
+		td.style.cssText = `background-color: var(--${color.name.toLowerCase()}); width: 1rem`;
+		tr.append(td);
+
+		td = document.createElement("td");
+		td.dataset.i18nKey = "colors-"+color.name.toLowerCase();
+		td.innerText = color.name;
+		tr.append(td);
+		
+		td = document.createElement("td");
+		//td.classList.add(color.name.toLowerCase());
+		td.style.cssText = `color: var(--${color.name.toLowerCase()});`;
+		td.innerText = color.symbol;
+		tr.append(td);
+
+		td = document.createElement("td");
+		td.dataset.i18nKey = "colors-"+color.name.toLowerCase()+"-description";
+		tr.append(td);
+
+		table.append(tr);
+		table.appendChild(document.createTextNode("\n"));
+	})
+</script>
